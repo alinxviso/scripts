@@ -1,7 +1,7 @@
 gpart add -t freebsd-zfs -a 4k -l freebsd-root ada0
 #geli init -b AEX-XTS -l 256 -s 4096 /dev/ada0p2
 #geli attach /dev/ada0p2
-geli init -b AEX-XTS -l 256 -s 4096 /dev/gpt/freebsd-root
+geli init -b -e AES-XTS -l 256 -s 4096 /dev/gpt/freebsd-root
 geli attach /dev/gpt/freebsd-root
 
 zpool create -f -o ashift=12 -o compatibility=grub2 -o autotrim=on -O altroot=/mnt -O mountpoint=none -O compression=lz4 -O atime=off -O xattr=sa zroot /dev/gpt/freebsd-root
