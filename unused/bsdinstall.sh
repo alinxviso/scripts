@@ -12,7 +12,7 @@ zfs mount zroot/ROOT/default
 
 zfs create -o mountpoint=/tmp -o exec=on -o setuid=off zroot/tmp
 zfs create -o mountpoint=/usr -o canmount=off zroot/usr
-zfs create -o zroot/home
+zfs create -o mountpoint=/home zroot/home
 zfs create -o setuid=off zroot/usr/ports
 zfs create zroot/usr/src
 zfs create -o mountpoint=/var -o canmount=off zroot/var
