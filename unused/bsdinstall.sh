@@ -4,7 +4,7 @@ gpart add -t freebsd-zfs -a 4k -l freebsd-root ada0
 geli init -b -e AES-XTS -l 256 -s 4096 /dev/gpt/freebsd-root
 geli attach /dev/gpt/freebsd-root
 
-zpool create -f -o ashift=12 -o compatibility=grub2 -o autotrim=on -O altroot=/mnt -O mountpoint=none -O compression=lz4 -O atime=off -O xattr=sa zroot /dev/gpt/freebsd-root
+zpool create -f -o ashift=12 -o compatibility=grub2 -o autotrim=on -o altroot=/mnt -O mountpoint=none -O compression=lz4 -O atime=off -o xattr=sa zroot /dev/gpt/freebsd-root.eli
 
 zfs create -o mountpoint=none zroot/ROOT
 zfs create -o mountpoint=/ -o canmount=noauto zroot/ROOT/default
